@@ -89,14 +89,7 @@ const Projects = () => {
         color: "white",
       }}
     >
-      <h2
-        style={{
-          fontSize: "42px",
-          textAlign: "center",
-          marginBottom: "15px",
-        }}
-      >
-      </h2>
+
 
       <p
         style={{
