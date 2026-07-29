@@ -70,7 +70,7 @@ const projects = [
     title: "Portfolio Website",
     category: "Frontend",
     featured: false,
-    image: "/images/Portfolio.png", // Add your image path here
+     // Add your image path here
     description:
       "Responsive personal portfolio built with React showcasing projects, technical skills and achievements.",
     tech: ["React", "CSS"],
@@ -96,7 +96,6 @@ const Projects = () => {
           marginBottom: "15px",
         }}
       >
-        Featured Projects
       </h2>
 
       <p
