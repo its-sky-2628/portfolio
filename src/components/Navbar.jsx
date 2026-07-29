@@ -14,121 +14,136 @@ const Navbar = () => {
   ];
 
   return (
-    <nav
+    <div
       style={{
-        height: "75px",
-        width: "100%",
-        position: "sticky",
-        top: 0,
-        zIndex: 1000,
-
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-
-        padding: "0 80px",
-
-        background: "rgba(15,23,42,0.75)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-
-        borderBottom: "1px solid rgba(255,255,255,0.08)",
-
-        transition: "0.3s ease",
+        position: "fixed",
+        top: "18px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        width: "92%",
+        maxWidth: "1300px",
+        zIndex: 999,
       }}
     >
-      {/* Logo */}
-
-      <h2
+      <nav
         style={{
-          fontSize: "32px",
-          fontWeight: "700",
-          letterSpacing: "2px",
-          cursor: "pointer",
-          color: "#ffffff",
-          userSelect: "none",
-        }}
-      >
-        SY
-      </h2>
-
-      {/* Navigation */}
-
-      <div
-        style={{
+          height: "74px",
           display: "flex",
-          gap: "35px",
+          justifyContent: "space-between",
           alignItems: "center",
+          padding: "0 35px",
+          borderRadius: "18px",
+          background: "rgba(15,23,42,.65)",
+          backdropFilter: "blur(22px)",
+          WebkitBackdropFilter: "blur(22px)",
+          border: "1px solid rgba(255,255,255,.08)",
+          boxShadow: "0 12px 40px rgba(0,0,0,.35)",
         }}
       >
-        {navLinks.map((item) => (
-          <a
-            key={item.name}
-            href={item.link}
-            onMouseEnter={() => setHovered(item.name)}
-            onMouseLeave={() => setHovered("")}
-            style={{
-              color: hovered === item.name ? "#8b5cf6" : "#ffffff",
-              textDecoration: "none",
-              fontSize: "16px",
-              fontWeight: "500",
-              transition: "0.3s",
-              transform:
-                hovered === item.name ? "translateY(-2px)" : "translateY(0)",
-            }}
-          >
-            {item.name}
-          </a>
-        ))}
-      </div>
-
-      {/* Resume Button */}
-
-      <a
-        href={resume}
-        target="_blank"
-        rel="noreferrer"
-        download
-        style={{
-          textDecoration: "none",
-        }}
-      >
-        <button
-          onMouseEnter={(e) => {
-            e.target.style.transform = "scale(1.06)";
-            e.target.style.boxShadow =
-              "0 0 30px rgba(124,58,237,.55)";
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.transform = "scale(1)";
-            e.target.style.boxShadow =
-              "0 10px 25px rgba(124,58,237,.25)";
-          }}
+        {/* Logo */}
+        <h1
           style={{
-            padding: "12px 28px",
-            borderRadius: "12px",
-            border: "none",
-            cursor: "pointer",
-
+            fontSize: "30px",
+            fontWeight: "800",
             background:
-              "linear-gradient(135deg,#7c3aed,#3b82f6)",
-
-            color: "#fff",
-
-            fontSize: "15px",
-
-            fontWeight: "600",
-
-            transition: ".3s",
-
-            boxShadow:
-              "0 10px 25px rgba(124,58,237,.25)",
+              "linear-gradient(90deg,#8b5cf6,#3b82f6,#06b6d4)",
+            WebkitBackgroundClip: "text",
+            color: "transparent",
+            cursor: "pointer",
+            letterSpacing: "2px",
+            margin: 0,
           }}
         >
-          Resume
-        </button>
-      </a>
-    </nav>
+          SY
+        </h1>
+
+        {/* Links */}
+        <div
+          style={{
+            display: "flex",
+            gap: "30px",
+            alignItems: "center",
+          }}
+        >
+          {navLinks.map((item) => (
+            <a
+              key={item.name}
+              href={item.link}
+              onMouseEnter={() => setHovered(item.name)}
+              onMouseLeave={() => setHovered("")}
+              style={{
+                textDecoration: "none",
+                color:
+                  hovered === item.name
+                    ? "#8b5cf6"
+                    : "#e2e8f0",
+                fontWeight: 500,
+                position: "relative",
+                transition: ".3s",
+                paddingBottom: "5px",
+              }}
+            >
+              {item.name}
+
+              <span
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  bottom: 0,
+                  height: "2px",
+                  width:
+                    hovered === item.name
+                      ? "100%"
+                      : "0%",
+                  background:
+                    "linear-gradient(90deg,#8b5cf6,#3b82f6)",
+                  transition: ".35s",
+                }}
+              />
+            </a>
+          ))}
+        </div>
+
+        {/* Resume Button */}
+        <a
+          href={resume}
+          target="_blank"
+          rel="noreferrer"
+          download
+          style={{ textDecoration: "none" }}
+        >
+          <button
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform =
+                "translateY(-3px)";
+              e.currentTarget.style.boxShadow =
+                "0 15px 40px rgba(139,92,246,.45)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform =
+                "translateY(0)";
+              e.currentTarget.style.boxShadow =
+                "0 8px 25px rgba(139,92,246,.25)";
+            }}
+            style={{
+              padding: "12px 24px",
+              border: "none",
+              borderRadius: "999px",
+              cursor: "pointer",
+              background:
+                "linear-gradient(135deg,#8b5cf6,#2563eb)",
+              color: "#fff",
+              fontWeight: "600",
+              transition: ".35s",
+              boxShadow:
+                "0 8px 25px rgba(139,92,246,.25)",
+            }}
+          >
+            Resume →
+          </button>
+        </a>
+      </nav>
+    </div>
   );
 };
 

@@ -1,16 +1,19 @@
+import profile from "../assets/profile.png";
+
 const About = () => {
   return (
     <section
       id="about"
       style={{
-        color: "white",
-        padding: "80px",
-        textAlign: "center",
+        padding: "100px 8%",
+        color: "#fff",
       }}
     >
       <h2
         style={{
-          marginBottom: "30px",
+          textAlign: "center",
+          fontSize: "42px",
+          marginBottom: "60px",
         }}
       >
         About Me
@@ -18,49 +21,87 @@ const About = () => {
 
       <div
         style={{
-          maxWidth: "1000px",
+          maxWidth: "1100px",
           margin: "0 auto",
+          display: "flex",
+          alignItems: "center",
+          gap: "50px",
           background: "#111827",
-          padding: "35px",
-          borderRadius: "15px",
-          border: "2px solid #334155",
-          boxShadow: "0 0 25px rgba(255,255,255,0.08)",
+          border: "1px solid rgba(255,255,255,.08)",
+          borderRadius: "20px",
+          padding: "40px",
+          boxShadow: "0 10px 30px rgba(0,0,0,.25)",
+          flexWrap: "wrap",
         }}
       >
-        <p
-  style={{
-    color: "#94a3b8",
-    lineHeight: "35px",
-    fontSize: "20px",
-    textAlign: "left",
-  }}
->
-  I'm Shreyansh Yadav, currently pursuing a B.Tech in Computer Science
-  (Data Science) at GL Bajaj Institute of Technology & Management,
-  Greater Noida.
+        {/* Left Image */}
 
-  <br /><br />
+        <div
+          style={{
+            flex: "0 0 280px",
+          }}
+        >
+          <img
+            src={profile}
+            alt="Shreyansh Yadav"
+            style={{
+              width: "280px",
+              height: "320px",
+              objectFit: "cover",
+              objectPosition: "center top",
+              borderRadius: "18px",
+              border: "2px solid rgba(255,255,255,.08)",
+              boxShadow: "0 15px 35px rgba(0,0,0,.3)",
+            }}
+          />
+        </div>
 
-  I enjoy building software that is simple, practical and easy to use.
-  Most of my work has been focused on web development, where I've built
-  projects using React.js, Node.js, Express.js and MongoDB while learning
-  how complete applications are designed and developed.
+        {/* Right Content */}
 
-  <br /><br />
+        <div
+          style={{
+            flex: 1,
+            minWidth: "300px",
+          }}
+        >
+          <h3
+            style={{
+              fontSize: "30px",
+              marginBottom: "20px",
+            }}
+          >
+            Hi, I'm Shreyansh 👋
+          </h3>
 
-  Along the way, I've worked on projects like ExperienceHub,
-  Student Performance Analyser, Expense Tracker and this portfolio website.
-  Each project has helped me improve my problem-solving skills and understand
-  different aspects of software development.
+          <p
+            style={{
+              color: "#cbd5e1",
+              lineHeight: "34px",
+              fontSize: "18px",
+            }}
+          >
+            I'm a <strong>B.Tech Computer Science (Data Science)</strong>
+            student at <strong>GL Bajaj Institute of Technology &
+            Management</strong> with a strong interest in Full Stack
+            Development.
 
-  <br /><br />
+            <br />
+            <br />
 
-  At present, I'm expanding my knowledge beyond web development by learning
-  Artificial Intelligence and Machine Learning. My goal is to build software
-  that combines modern web technologies with intelligent systems to solve
-  real-world problems.
-</p>
+            I enjoy building modern web applications using React.js,
+            Node.js, Express.js and MongoDB. Through projects like
+            <strong> ExperienceHub</strong> and
+            <strong> Student Performance Analyser</strong>, I've improved
+            my development and problem-solving skills.
 
+            <br />
+            <br />
+
+            Currently, I'm strengthening my knowledge of Data Structures &
+            Algorithms while exploring Artificial Intelligence and Machine
+            Learning to build impactful software solutions.
+          </p>
+        </div>
       </div>
     </section>
   );
