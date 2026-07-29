@@ -2,18 +2,22 @@ import "./Hero.css";
 import React from "react";
 import profile from "../assets/profile.png";
 import resume from "../assets/resume.pdf";
-import { FaGithub, FaLinkedin, FaFolderOpen, FaCode, FaGraduationCap, FaReact, FaNodeJs } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaFolderOpen, FaCode, FaGraduationCap, FaReact, FaNodeJs, FaJava, FaBrain } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { HiDownload, HiArrowRight, HiSparkles } from "react-icons/hi";
+import { SiPython } from "react-icons/si";
 
 const Hero = () => {
+  // Updated Skills Array
   const skills = [
     "React.js",
     "Node.js",
     "MongoDB",
     "Express.js",
     "JavaScript",
+    "Java",
     "Python",
+    "Machine Learning",
     "Data Structures",
   ];
 
@@ -115,7 +119,7 @@ const Hero = () => {
                 boxShadow: "0 0 10px #22c55e",
               }}
             ></span>
-            <span>Available for Internships & Projects</span>
+            <span>Open to New Opportunities</span>
           </div>
 
           {/* Greeting */}
@@ -149,21 +153,24 @@ const Hero = () => {
             Shreyansh Yadav
           </h1>
 
-          {/* Designation Title */}
+          {/* Updated Designation Title */}
           <h2
             style={{
-              fontSize: "clamp(20px, 3vw, 26px)",
+              fontSize: "clamp(16px, 2.2vw, 22px)",
               color: "#cbd5e1",
               fontWeight: "600",
               marginBottom: "22px",
               display: "flex",
               alignItems: "center",
-              gap: "12px",
+              gap: "10px",
+              flexWrap: "wrap",
             }}
           >
             <span style={{ color: "#a855f7", fontWeight: "700" }}>Full Stack Developer</span>
             <span style={{ color: "#475569" }}>•</span>
-            <span style={{ color: "#38bdf8" }}>MERN Stack</span>
+            <span style={{ color: "#eab308", fontWeight: "700" }}>Java Developer</span>
+            <span style={{ color: "#475569" }}>•</span>
+            <span style={{ color: "#38bdf8", fontWeight: "700" }}>ML Engineer</span>
           </h2>
 
           {/* Professional Bio */}
@@ -176,9 +183,9 @@ const Hero = () => {
               maxWidth: "620px",
             }}
           >
-            B.Tech Computer Science (Data Science) student passionate about architecting 
-            scalable web applications. I focus on writing clean code, solving 
-            algorithmic challenges, and crafting seamless web experiences.
+            B.Tech Computer Science (Data Science) student passionate about building 
+            scalable web applications and Machine Learning models. Experienced in Java, 
+            Python, and full-stack development with a strong focus on clean code and algorithmic problem solving.
           </p>
 
           {/* Tech Skill Chips */}
@@ -433,8 +440,8 @@ const Hero = () => {
                 zIndex: 2,
               }}
             >
-              <FaReact color="#61DAFB" size={20} />
-              <span style={{ fontSize: "12px", fontWeight: "600", color: "#e2e8f0" }}>React Dev</span>
+              <FaJava color="#f89820" size={20} />
+              <span style={{ fontSize: "12px", fontWeight: "600", color: "#e2e8f0" }}>Java Dev</span>
             </div>
 
             {/* Floating Glassmorphism Badge 2 - Bottom Right */}
@@ -455,8 +462,30 @@ const Hero = () => {
                 zIndex: 2,
               }}
             >
-              <FaNodeJs color="#22c55e" size={20} />
-              <span style={{ fontSize: "12px", fontWeight: "600", color: "#e2e8f0" }}>Backend</span>
+              <FaBrain color="#a855f7" size={20} />
+              <span style={{ fontSize: "12px", fontWeight: "600", color: "#e2e8f0" }}>ML & AI</span>
+            </div>
+
+            {/* Floating Glassmorphism Badge 3 - Top Right */}
+            <div
+              style={{
+                position: "absolute",
+                top: "30%",
+                right: "-35px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "8px 14px",
+                background: "rgba(15, 23, 42, 0.85)",
+                backdropFilter: "blur(12px)",
+                borderRadius: "14px",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                boxShadow: "0 10px 25px rgba(0,0,0,0.5)",
+                zIndex: 2,
+              }}
+            >
+              <SiPython color="#38bdf8" size={18} />
+              <span style={{ fontSize: "12px", fontWeight: "600", color: "#e2e8f0" }}>Python</span>
             </div>
 
             {/* Gradient Outline Frame */}
@@ -467,32 +496,30 @@ const Hero = () => {
                 height: "320px",
                 borderRadius: "50%",
                 padding: "6px",
-                background: "linear-gradient(135deg, #8b5cf6, #38bdf8, #22c55e)",
+                background: "linear-gradient(135deg, #8b5cf6, #38bdf8, #eab308)",
                 boxShadow: "0 0 50px rgba(139, 92, 246, 0.4)",
               }}
             >
               <img
-  src={profile}
-  alt="Shreyansh Yadav"
-  style={{
-    width: "100%",
-    height: "100%",
-    borderRadius: "50%",
-    objectFit: "cover",
-    objectPosition: "center 12%", // 👈 Add this
-
-    background: "#0f172a",
-    border: "4px solid #090d16",
-    transition: "transform 0.4s ease",
-  }}
-  onMouseEnter={(e) => {
-    e.currentTarget.style.transform = "scale(1.03)";
-  }}
-  onMouseLeave={(e) => {
-    e.currentTarget.style.transform = "scale(1)";
-  }}
-/>
-
+                src={profile}
+                alt="Shreyansh Yadav"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  objectPosition: "center 12%",
+                  background: "#0f172a",
+                  border: "4px solid #090d16",
+                  transition: "transform 0.4s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "scale(1.03)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "scale(1)";
+                }}
+              />
             </div>
           </div>
         </div>

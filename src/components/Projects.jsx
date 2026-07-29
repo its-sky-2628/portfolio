@@ -89,21 +89,37 @@ const Projects = () => {
         color: "white",
       }}
     >
+      {/* ===== UNIQUE HEADING SECTION ===== */}
+      <div style={{ textAlign: "center", marginBottom: "50px" }}>
 
 
-      <p
-        style={{
-          textAlign: "center",
-          color: "#94a3b8",
-          marginBottom: "60px",
-          maxWidth: "700px",
-          marginInline: "auto",
-          lineHeight: "28px",
-        }}
-      >
-        A collection of projects that reflect my learning journey and interest
-        in building practical software solutions.
-      </p>
+        <h2
+          style={{
+            fontSize: "clamp(32px, 5vw, 48px)",
+            fontWeight: "800",
+            letterSpacing: "-1px",
+            background: "linear-gradient(135deg, #ffffff 30%, #c7d2fe 70%, #8b5cf6 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            margin: "0 0 16px 0",
+          }}
+        >
+          Featured Work & Projects
+        </h2>
+
+        <p
+          style={{
+            color: "#94a3b8",
+            fontSize: "16px",
+            maxWidth: "650px",
+            marginInline: "auto",
+            lineHeight: "28px",
+          }}
+        >
+          A collection of projects that reflect my learning journey and interest
+          in building practical software solutions.
+        </p>
+      </div>
 
       <div
         style={{
