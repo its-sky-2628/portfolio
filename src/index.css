@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+:root { --bg:#eef1f5; --card:#fff; --line:#d7dce4; --ink:#1a1f2b; --mute:#5d6676; --in:#2458c8; --out:#c4571a; --ok:#1c9a5d; --k:#7b3fc4; --s:#1d7a46; --c:#8a93a3; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', sans-serif; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+pre, .file, .kernel, .in, .outp, .tbl th, .kmeans, .runall { font-family: 'IBM Plex Mono', monospace; }
+:focus-visible { outline: 2px solid var(--in); outline-offset: 2px; }
+
+.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 22px; padding: 11px max(20px, calc((100vw - 1040px) / 2)); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); font-size: 13px; }
+.file { font-weight: 500; }
+.bar nav { display: flex; gap: 18px; margin-left: 8px; color: var(--mute); }
+.bar nav a:hover { color: var(--in); }
+.kernel { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mute); }
+.kernel i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: beat 2s infinite; }
+@keyframes beat { 50% { box-shadow: 0 0 0 6px rgba(28,154,93,0); } 0% { box-shadow: 0 0 0 0 rgba(28,154,93,.5); } }
+.runall { display: flex; align-items: center; gap: 6px; padding: 7px 12px; font-size: 12px; background: var(--in); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.runall:hover { background: #1b479f; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 20px; min-height: 520px; padding: 40px 0; }
+.hero h1 { font-size: clamp(46px, 7vw, 82px); line-height: 1; letter-spacing: -3px; margin: 0 0 22px; font-weight: 700; }
+.lead { font-size: 22px; line-height: 1.4; margin: 0 0 12px; max-width: 520px; }
+.sub { color: var(--mute); margin: 0 0 26px; max-width: 480px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border: 1px solid var(--line); background: var(--card); border-radius: 4px; font-size: 14px; font-weight: 500; transition: transform .15s, border-color .15s; }
+.btn:hover { transform: translateY(-2px); border-color: var(--in); }
+.btn.solid { background: var(--ink); color: #fff; border-color: var(--ink); }
+.hero-3d { position: relative; height: 420px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); overflow: hidden; }
+.kmeans { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 7px; padding: 7px 11px; font-size: 12px; background: #fff; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.kmeans:hover { border-color: var(--in); color: var(--in); }
+
+.cell { display: grid; grid-template-columns: 96px 1fr; gap: 10px; margin-top: 22px; }
+.gutter { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 10px; }
+.in { color: var(--in); font-size: 12px; }
+.run { display: grid; place-items: center; width: 26px; height: 26px; color: var(--mute); background: var(--card); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; transition: .15s; }
+.run:hover { color: #fff; background: var(--in); border-color: var(--in); transform: scale(1.1); }
+.code { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--in); border-radius: 4px; font-size: 13.5px; line-height: 1.7; overflow-x: auto; }
+.code .k { color: var(--k); font-weight: 500; } .code .s, .dict .s { color: var(--s); font-weight: 400; } .code .c { color: var(--c); font-weight: 400; }
+.busy { height: 3px; margin-top: 12px; border-radius: 2px; background: linear-gradient(90deg, var(--in) 30%, transparent 30%) 0 0 / 200% 100%; animation: load .6s linear infinite; }
+@keyframes load { to { background-position: -200% 0; } }
+.out { display: grid; grid-template-columns: 1fr; margin-top: 12px; }
+.outp { color: var(--out); font-size: 12px; margin-bottom: 6px; }
+.dict { margin: 0; font-size: 13.5px; line-height: 1.8; overflow-x: auto; }
+
+.tscroll { overflow-x: auto; }
+.tbl { border-collapse: collapse; font-size: 14px; background: var(--card); border: 1px solid var(--line); width: 100%; }
+.tbl th, .tbl td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl thead th { font-size: 12px; font-weight: 500; color: var(--mute); background: #f7f8fa; }
+.tbl tbody th { font-size: 12px; color: var(--mute); font-weight: 500; width: 36px; }
+.tbl tbody tr:hover td, .tbl tbody tr:hover th { background: #f3f7ff; }
+.proj tbody tr { cursor: pointer; }
+.proj tr.on td, .proj tr.on th { background: #eaf1ff; }
+.strong { font-weight: 600; }
+.links { display: flex; gap: 14px; }
+.links a { color: var(--in); border-bottom: 1px solid transparent; }
+.links a:hover { border-color: var(--in); }
+.desc td { padding-top: 0; color: var(--mute); background: #eaf1ff !important; }
+.desc p { margin: 0; padding-bottom: 6px; }
+.certs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.certs span { padding: 5px 10px; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.ready { margin: 0 0 12px; font-size: 18px; }
+.foot { text-align: center; color: var(--mute); font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 24px; }
+
+@media (max-width: 760px) {
+  .bar nav, .kernel { display: none; } .bar { justify-content: space-between; }
+  .hero { grid-template-columns: 1fr; min-height: 0; } .hero-3d { height: 320px; }
+  .cell { grid-template-columns: 1fr; gap: 6px; } .gutter { flex-direction: row-reverse; justify-content: flex-end; align-items: center; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
