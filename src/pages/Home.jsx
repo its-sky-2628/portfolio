@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { me, facts, projects, experience, education, certs } from "../data";
 import profile from "../assets/profile.jpg";
-import SkillsShowcase from "../components/SkillsShowcase";
 
 const Section = ({ id, title, hint, children }) => (
   <section id={id} className="section" aria-labelledby={`${id}-h`}>
@@ -201,7 +200,6 @@ export default function Home() {
           </ul>
         </Section>
 
-        <SkillsShowcase />
 
         <Section id="education" title="My Education" hint="The journey behind my learning.">
           <div className="education-layout">
