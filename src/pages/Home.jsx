@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { me, facts, projects, experience, skills, education, certs } from "../data";
+import { me, facts, projects, experience, education, certs } from "../data";
 import profile from "../assets/profile.jpg";
+import SkillsShowcase from "../components/SkillsShowcase";
 
 const Section = ({ id, title, hint, children }) => (
   <section id={id} className="section" aria-labelledby={`${id}-h`}>
@@ -55,7 +56,7 @@ function Tilt({ children, className, max = 10 }) {
   return <div ref={ref} className={`tilt ${className ?? ""}`} onMouseMove={move} onMouseLeave={leave}>{children}</div>;
 }
 
-const SECTIONS = ["work", "experience", "skills", "education", "contact"];
+const SECTIONS = ["about", "work", "experience", "skills", "education", "contact"];
 
 function Bar() {
   const [open, setOpen] = useState(false);
@@ -132,10 +133,45 @@ export default function Home() {
           ))}
         </dl>
 
-        <Section id="work" title="Selected work" hint="Five things I have built and shipped.">
+        <Section id="about" title="About me" hint="A little about me.">
+          <div className="about-panel">
+            <div className="about-copy">
+              <span className="about-kicker">WHO I AM / WHAT I DO</span>
+              <h3>Turning ideas into <span>real-world products.</span></h3>
+              <p>
+                I'm Shreyansh, a Computer Science student specialising in Data Science
+                at G.L. Bajaj Institute of Technology and Management. I enjoy building
+                products that solve real problems — from responsive full-stack
+                applications to AI-powered experiences.
+              </p>
+              <p>
+                I work across React, Node.js, Python and machine learning. I love
+                exploring new technologies, learning by building, and taking projects
+                from the first idea to a live deployment.
+              </p>
+              <div className="about-tags">
+                <span>Full-stack development</span>
+                <span>AI / Machine Learning</span>
+                <span>Problem solving</span>
+              </div>
+            </div>
+            <div className="about-side">
+              <div><strong>8.85</strong><span>Current CGPA</span></div>
+              <div><strong>400+</strong><span>LeetCode problems</span></div>
+              <div><strong>3</strong><span>Internship experiences</span></div>
+            </div>
+          </div>
+        </Section>
+
+        <Section id="work" title="Selected work" hint="A collection of things I've built and shipped.">
           <ul className="grid">
-            {projects.map((p) => (
+            {projects.map((p, index) => (
               <li key={p.title}><Tilt className="project card">
+                <div className="project-meta">
+                  <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
+                  <span>{p.stack.slice(0, 2).join(" · ")}</span>
+                  <span className="project-status">{p.live ? "LIVE PROJECT" : "SOURCE CODE"}</span>
+                </div>
                 <div className="p-head">
                   <h3>{p.title}</h3>
                   <span className="year">{p.year}</span>
@@ -165,30 +201,163 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="skills" title="Skills" hint="What I reach for first.">
-          <dl className="skills">
-            {skills.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
-          </dl>
+        <SkillsShowcase />
+
+        <Section id="education" title="My Education" hint="The journey behind my learning.">
+          <div className="education-layout">
+            <div className="education-intro">
+              <span className="education-eyebrow">MY JOURNEY</span>
+              <h3>Learning today.<br /><span>Leading tomorrow.</span></h3>
+              <p>My academic journey is where curiosity meets consistency. Each milestone has helped me build a stronger foundation in technology and problem-solving.</p>
+              <div className="education-count">
+                <strong>{String(education.length).padStart(2, "0")}</strong>
+                <span>Education milestones</span>
+              </div>
+            </div>
+
+            <div className="education-timeline">
+              {education.map(([deg, school, when, note], index) => (
+                <article className="education-card" key={`${deg}-${school}`}>
+                  <div className="education-marker">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                  </div>
+                  <div className="education-card-content">
+                    <div className="education-card-top">
+                      <span className="education-card-label">EDUCATION</span>
+                      <span className="education-date">{when}</span>
+                    </div>
+                    <h3>{deg}</h3>
+                    <p className="education-school">{school}</p>
+                    <p className="education-note">{note}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
         </Section>
 
-        <Section id="education" title="Education and certificates" hint="Where I studied and what I certified.">
-          <ul className="rows">
-            {education.map(([deg, school, when, note]) => (
-              <li key={deg} className="entry">
-                <div><h3>{deg}</h3><p className="muted">{school}</p></div>
-                <p className="when">{when}</p>
-                <p className="what">{note}</p>
-              </li>
+        <Section id="certifications" title="My Certifications" hint="Proof of learning, skills and curiosity.">
+          <div className="certifications-intro">
+            <span className="certifications-eyebrow">LEARNING NEVER STOPS</span>
+            <h3>Knowledge backed by <span>certificates.</span></h3>
+            <p>Explore my certifications in AI, Data Science, Generative AI and related technologies. Click any certificate to view the original PDF.</p>
+          </div>
+
+          <div className="certifications-grid">
+            {[
+              { title: "AI & Data Science", file: "/AI Data Sciencce (1).pdf", category: "ARTIFICIAL INTELLIGENCE" },
+              { title: "Data Science with Python", file: "/DATA SCIENCE- PYTHON  (1).pdf", category: "DATA SCIENCE" },
+              { title: "Oracle Certification", file: "/Oracle (1).pdf", category: "ORACLE" },
+              { title: "Retrieval-Augmented Generation", file: "/Shreyansh Yadav-RAG (1).pdf", category: "GENERATIVE AI · RAG" },
+              { title: "Generative AI", file: "/Shreyansh-Generative AI (1).pdf", category: "GENERATIVE AI" },
+              { title: "Neural Networks & Language Models", file: "/Shreyansh-NNLM (1).pdf", category: "AI & DEEP LEARNING" },
+              { title: "Generative AI Certificate", file: "/Shreyansh=GenAi (1).pdf", category: "GENERATIVE AI" },
+              { title: "AI Certification", file: "/Shreyansh_AI (1).pdf", category: "ARTIFICIAL INTELLIGENCE" },
+              { title: "Verified Certificate", file: "/UC-e3bcd730-32b9-43a5-b122-2e2ee49942c1 (2).pdf", category: "PROFESSIONAL LEARNING" },
+              { title: "Course Completion Certificate", file: "/course_certificate (1).pdf", category: "COURSE COMPLETION" }
+            ].map((cert, index) => (
+              <a
+                className="certification-card"
+                href={encodeURI(cert.file)}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={cert.file}
+              >
+                <div className="certification-card-top">
+                  <span className="certification-icon">PDF</span>
+                  <span className="certification-number">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <div className="certification-card-body">
+                  <span className="certification-tag">{cert.category}</span>
+                  <h3>{cert.title}</h3>
+                </div>
+                <div className="certification-card-bottom">
+                  <span>View Certificate</span>
+                  <span className="certification-open">↗</span>
+                </div>
+              </a>
             ))}
-          </ul>
-          <ul className="certs">{certs.map((c) => <li key={c}>{c}</li>)}</ul>
+          </div>
         </Section>
 
-        <Section id="contact" title="Contact" hint="Fastest way to reach me.">
-          <p className="bio">Hiring for a full-stack or AI/ML role, or have a project in mind? Email is the fastest way to reach me.</p>
-          <a className="mail" href={`mailto:${me.email}`}>{me.email}</a>
-          <p className="muted">{me.location}</p>
+        <Section id="contact" title="Let's connect" hint="Have an idea? Let's make it happen.">
+          <div className="contact-layout">
+            <div className="contact-info">
+              <span className="contact-eyebrow">GET IN TOUCH</span>
+              <h3>Let's build<br /><span>something great.</span></h3>
+              <p className="contact-description">
+                I'm always open to discussing new projects, creative ideas,
+                opportunities and collaborations. Drop me a message!
+              </p>
+
+              <a className="contact-detail" href={`mailto:${me.email}`}>
+                <span className="contact-detail-icon">✉</span>
+                <span>
+                  <small>EMAIL ME AT</small>
+                  <strong>{me.email}</strong>
+                </span>
+                <span className="contact-arrow">↗</span>
+              </a>
+
+              <div className="contact-detail">
+                <span className="contact-detail-icon">⌖</span>
+                <span>
+                  <small>BASED IN</small>
+                  <strong>{me.location}</strong>
+                </span>
+              </div>
+
+              <div className="contact-note">
+                <span className="contact-online-dot"></span>
+                Open to opportunities & collaborations
+              </div>
+            </div>
+
+            <form className="contact-form" onSubmit={(e) => {
+              e.preventDefault();
+              const data = new FormData(e.currentTarget);
+              const name = data.get("name");
+              const email = data.get("email");
+              const subject = data.get("subject");
+              const message = data.get("message");
+              const body = `Hi, I'm ${name}.\nEmail: ${email}\n\n${message}`;
+              window.location.href = `mailto:${me.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            }}>
+              <div className="contact-form-heading">
+                <span>HAVE A PROJECT IN MIND?</span>
+                <h3>Send me a message</h3>
+              </div>
+
+              <div className="contact-form-row">
+                <label>
+                  Your Name
+                  <input name="name" type="text" placeholder="John Doe" required />
+                </label>
+                <label>
+                  Your Email
+                  <input name="email" type="email" placeholder="john@example.com" required />
+                </label>
+              </div>
+
+              <label>
+                Subject
+                <input name="subject" type="text" placeholder="Let's work together..." required />
+              </label>
+
+              <label>
+                Your Message
+                <textarea name="message" rows="5" placeholder="Tell me a little about your idea..." required />
+              </label>
+
+              <button className="contact-submit" type="submit">
+                Send Message <span>↗</span>
+              </button>
+              <p className="contact-form-footnote">Your message will be prepared in your default email application.</p>
+            </form>
+          </div>
         </Section>
+
       </main>
 
       <footer>© {new Date().getFullYear()} {me.name}</footer>
