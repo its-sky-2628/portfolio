@@ -1,0 +1,334 @@
+.skills-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 7px;
+  margin: 22px 0;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  background: rgba(255,255,255,.035);
+}
+
+.skills-filter button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #929292;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.skills-filter button span {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255,255,255,.07);
+  font-size: 10px;
+}
+
+.skills-filter button:hover,
+.skills-filter button.active {
+  color: #f5b942;
+  border-color: rgba(245,185,66,.4);
+  background: rgba(245,185,66,.10);
+}
+
+.skills-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tech-card {
+  min-width: 0;
+  min-height: 92px;
+  padding: 12px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  background: rgba(255,255,255,.045);
+  color: #aaa;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245,185,66,.55);
+}
+
+.tech-card.selected {
+  color: #fff;
+  border-color: rgba(245,185,66,.65);
+  background: rgba(245,185,66,.075);
+}
+
+.tech-symbol {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255,255,255,.07);
+  color: #aaa;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tech-card.selected .tech-symbol {
+  color: #f5b942;
+  border: 1px solid rgba(245,185,66,.5);
+  background: rgba(245,185,66,.12);
+}
+
+.tech-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.selected-skill {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 22px;
+  padding: 17px;
+  border: 1px solid rgba(245,185,66,.35);
+  border-radius: 13px;
+  background: rgba(255,255,255,.035);
+}
+
+.selected-skill-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(245,185,66,.4);
+  border-radius: 10px;
+  color: #f5b942;
+  font-weight: 800;
+}
+
+.selected-skill-info span {
+  color: #d6a43e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.selected-skill-info h3 {
+  margin: 4px 0;
+  font-size: 16px;
+}
+
+.selected-skill-info p {
+  margin: 0;
+  color: #999;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .skills-tech-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .skills-tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tech-card { min-height: 82px; }
+  .skills-filter { gap: 4px; }
+  .skills-filter button { padding: 8px; font-size: 10px; }
+}
+
+@media (max-width: 360px) {
+  .skills-tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Compact technology boxes - screenshot style */
+.skills-tech-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.tech-card {
+  height: 76px !important;
+  min-height: 76px !important;
+  padding: 7px 3px !important;
+  gap: 5px !important;
+  border-radius: 12px !important;
+}
+
+.tech-symbol {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+}
+
+.tech-name {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+
+.skills-filter {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  gap: 4px !important;
+  padding: 5px !important;
+}
+
+.skills-filter button {
+  white-space: nowrap;
+  padding: 8px 10px !important;
+  font-size: 10px !important;
+}
+
+@media (max-width: 900px) {
+  .skills-tech-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-tech-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* FINAL LAYOUT: match the compact reference design */
+section.skills-showcase {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+}
+
+.skills-showcase > .section-head {
+  display: block !important;
+  width: 100% !important;
+  margin-bottom: 22px !important;
+}
+
+.skills-showcase .section-head h2 {
+  margin-bottom: 7px !important;
+}
+
+.skills-showcase .section-head .section-hint {
+  margin: 0 !important;
+}
+
+.skills-showcase .skills-filter {
+  display: flex !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  flex-wrap: wrap !important;
+  margin: 20px 0 24px !important;
+}
+
+.skills-showcase .skills-tech-grid {
+  display: grid !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+}
+
+.skills-showcase .tech-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  box-sizing: border-box !important;
+  padding: 8px 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  white-space: normal !important;
+}
+
+.skills-showcase .tech-name {
+  width: 100% !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+.skills-showcase .selected-skill {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 76px !important;
+  box-sizing: border-box !important;
+  margin-top: 22px !important;
+  padding: 15px 17px !important;
+  align-items: center !important;
+}
+
+@media (max-width: 900px) {
+  .skills-showcase .skills-tech-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-showcase .skills-tech-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Bold My Skills heading */
+.skills-showcase .section-head h2 {
+  font-weight: 850 !important;
+  letter-spacing: -1px;
+  text-shadow: 0 0 18px rgba(245, 185, 66, 0.18);
+}
+
+/* Premium glowing technology boxes */
+.skills-showcase .tech-card {
+  border: 1px solid rgba(245, 185, 66, 0.20) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.075),
+    rgba(255,255,255,0.025)
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 0 10px rgba(245,185,66,0.035) !important;
+  transition: all .25s ease !important;
+}
+
+.skills-showcase .tech-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(245,185,66,0.85) !important;
+  background: rgba(245,185,66,0.10) !important;
+  box-shadow:
+    0 0 8px rgba(245,185,66,0.25),
+    0 0 22px rgba(245,185,66,0.15),
+    inset 0 0 12px rgba(245,185,66,0.06) !important;
+}
+
+.skills-showcase .tech-card.selected {
+  border-color: #e9ad38 !important;
+  background: rgba(245,185,66,0.12) !important;
+  box-shadow:
+    0 0 10px rgba(245,185,66,0.30),
+    0 0 25px rgba(245,185,66,0.17),
+    inset 0 0 14px rgba(245,185,66,0.08) !important;
+}
+
+.skills-showcase .tech-card.selected .tech-symbol {
+  box-shadow: 0 0 13px rgba(245,185,66,0.30);
+}

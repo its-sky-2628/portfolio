@@ -1258,3 +1258,240 @@ footer{padding:36px max(20px,4vw);color:var(--mute);font-size:14px;border-top:1p
     height: 94px;
   }
 }
+
+
+/* Simple box-style skills section */
+.skills-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.skills-boxes .skill-box {
+  display: block;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface, transparent);
+  transition: transform .2s ease, border-color .2s ease;
+}
+.skills-boxes .skill-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--amber);
+}
+.skills-boxes dt {
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--amber);
+}
+.skills-boxes dd {
+  margin: 0;
+  line-height: 1.8;
+  color: var(--mute);
+}
+@media (max-width: 760px) {
+  .skills-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .skills-boxes { grid-template-columns: 1fr; }
+}
+
+/* GLOBAL PURE BLACK WEBSITE THEME */
+html,
+body,
+#root {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff;
+}
+
+body {
+  background-color: #000000 !important;
+}
+
+#root,
+main,
+main > section,
+section.section {
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+/* Remove navy/blue backgrounds from main layout wrappers */
+.app,
+.page,
+main {
+  background: #000000 !important;
+}
+
+/* Keep cards subtly visible on black */
+.entry,
+.project-card,
+.education-card,
+.certification-card,
+.contact-form,
+.skill-box {
+  background-color: #090909;
+}
+
+/* Navbar */
+header,
+nav {
+  background-color: #000000 !important;
+}
+
+/* Preserve golden accents */
+a:hover,
+.section-head h2 {
+  text-decoration-color: #e9ad38;
+}
+
+/* CONTACT SECTION - TYPOGRAPHY & LAYOUT UPGRADE */
+
+/* Main Let's Connect heading */
+#contact .section-head h2 {
+  font-size: clamp(36px, 5vw, 54px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -1.8px !important;
+  color: #fff !important;
+}
+
+#contact .section-head .section-hint {
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+
+/* Balanced two-column layout */
+#contact .contact-layout {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+  gap: 35px !important;
+  align-items: stretch !important;
+  margin-top: 28px !important;
+}
+
+/* Left contact information */
+#contact .contact-info {
+  padding: 25px 12px 25px 0 !important;
+}
+
+#contact .contact-eyebrow,
+#contact .contact-form-heading > span {
+  font-size: 12px !important;
+  letter-spacing: 2.5px !important;
+}
+
+#contact .contact-info h3 {
+  font-size: clamp(38px, 4.5vw, 54px) !important;
+  line-height: 1.12 !important;
+  font-weight: 800 !important;
+  margin-bottom: 23px !important;
+}
+
+#contact .contact-description {
+  max-width: 440px !important;
+  font-size: 15px !important;
+  line-height: 1.9 !important;
+}
+
+#contact .contact-detail {
+  padding: 17px !important;
+  margin-top: 16px !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 13px !important;
+  background: #080808 !important;
+  gap: 14px !important;
+}
+
+#contact .contact-detail small {
+  font-size: 11px !important;
+  letter-spacing: 1px !important;
+}
+
+#contact .contact-detail strong {
+  font-size: 15px !important;
+  overflow-wrap: anywhere;
+}
+
+#contact .contact-note {
+  font-size: 13px !important;
+  margin-top: 22px !important;
+}
+
+/* One unified message form card */
+#contact .contact-form {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  align-content: start !important;
+  gap: 21px !important;
+  padding: clamp(24px, 3.5vw, 38px) !important;
+  border: 1px solid rgba(245,185,66,.30) !important;
+  border-radius: 19px !important;
+  background: #080808 !important;
+  box-shadow: 0 0 28px rgba(245,185,66,.07) !important;
+}
+
+#contact .contact-form-heading {
+  padding-bottom: 17px !important;
+  border-bottom: 1px solid rgba(255,255,255,.12) !important;
+}
+
+#contact .contact-form-heading h3 {
+  font-size: clamp(25px, 3vw, 32px) !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+}
+
+#contact .contact-form label {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  gap: 10px !important;
+}
+
+#contact .contact-form-row {
+  gap: 16px !important;
+}
+
+#contact .contact-form input,
+#contact .contact-form textarea {
+  padding: 15px 16px !important;
+  min-height: 49px !important;
+  border-radius: 10px !important;
+  background: #000 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+}
+
+#contact .contact-form textarea {
+  min-height: 145px !important;
+}
+
+#contact .contact-submit {
+  min-height: 51px !important;
+  border-radius: 10px !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+
+#contact .contact-form-footnote {
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+
+@media (max-width: 760px) {
+  #contact .contact-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  #contact .contact-info {
+    padding: 12px 0 !important;
+  }
+
+  #contact .contact-form {
+    padding: 22px !important;
+  }
+
+  #contact .contact-form-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

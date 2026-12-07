@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { me, facts, projects, experience, education, certs } from "../data";
+import { me, facts, projects, experience, skills, education, certs } from "../data";
 import profile from "../assets/profile.jpg";
+import SkillsGrid from "../components/SkillsGrid";
 
 const Section = ({ id, title, hint, children }) => (
   <section id={id} className="section" aria-labelledby={`${id}-h`}>
@@ -201,7 +202,9 @@ export default function Home() {
         </Section>
 
 
-        <Section id="education" title="My Education" hint="The journey behind my learning.">
+        <SkillsGrid skills={skills} />
+
+<Section id="education" title="My Education" hint="The journey behind my learning.">
           <div className="education-layout">
             <div className="education-intro">
               <span className="education-eyebrow">MY JOURNEY</span>
